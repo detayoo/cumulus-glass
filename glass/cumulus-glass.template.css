@@ -19,6 +19,7 @@
   --cg-tint-editor: rgba(4, 30, 94, 0.72);
   --cg-tint-card: rgba(2, 28, 100, 0.72);
   --cg-tint-popup: rgba(12, 48, 112, 0.52);
+  --cg-tint-toast: rgba(12, 44, 108, 0.92);
 
   --cg-radius-card: 36px;
   --cg-radius-popup: 32px;
@@ -77,6 +78,12 @@
       linear-gradient(var(--cg-tint-card), var(--cg-tint-card)),
       var(--cg-frost) center / cover no-repeat fixed !important;
     box-shadow: var(--cg-rim) !important;
+    corner-shape: squircle;
+  }
+  /* VS Code draws a separate corner piece (a 36px ::after with its own border) over each card's
+     corners. It doesn't inherit corner-shape, so a round edge showed inside the squircle one. */
+  & .part:is(.sidebar, .auxiliarybar, .panel, .activitybar, .editor)::before,
+  & .part:is(.sidebar, .auxiliarybar, .panel, .activitybar, .editor)::after {
     corner-shape: squircle;
   }
 
@@ -294,6 +301,31 @@
   }
   & > .notifications-toasts .notification-toast .notification-list-item {
     padding: var(--cg-toast-pad) calc(var(--cg-toast-pad) + 2px) !important;
+  }
+  /* No live blur on notifications. Chromium clips backdrop-filter to a plain rounded corner and ignores
+     corner-shape, so once a toast finished sliding in (blur is skipped while it animates) a second,
+     round-cornered layer of frost appeared inside the squircle. A deeper tint gives the same glass in one shape. */
+  & .notification-toast,
+  & .notifications-center {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background-color: var(--cg-tint-toast) !important;
+  }
+  /* Modern UI adds its own frost as a ::before once a toast has finished sliding in (and on these other
+     overlays), clipped to a round corner with its own blur. Our glass is on the element itself, so that
+     layer only drew a second, round shape inside the squircle. */
+  & :is(.quick-input-widget, .action-widget, .monaco-resizable-hover, .monaco-hover, .spotlight-callout, .notifications-center, .notification-toast)::before {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background: none !important;
+  }
+  /* The row inside a toast keeps the theme's solid notification color and its own smaller corner,
+     which showed as a darker second shape inset in the glass. Only the toast itself is the surface. */
+  & > .notifications-toasts .notification-toast :is(.monaco-scrollable-element, .monaco-list-rows, .monaco-list-row, .notification-list-item),
+  & > .notifications-toasts .notification-toast .monaco-list-row:is(.focused, .selected, :hover) {
+    background: transparent !important;
+    outline: none !important;
+    box-shadow: none !important;
   }
   & > .notifications-toasts .notification-toast .notification-list-item .monaco-button {
     border-radius: calc(var(--cg-radius-toast) - var(--cg-toast-pad)) !important;

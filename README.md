@@ -15,6 +15,8 @@ Cumulus has two layers. The color themes work on their own. The glass effect nee
 
 VS Code themes can only set colors. Blur, images and corner shapes come from CSS, so the glass effect has to be loaded separately. Use **Cumulus Glass** only together with the CSS. On its own, its backgrounds are transparent and will look broken.
 
+Want a different sky? [Contrail Glass](https://github.com/detayoo/contrail-glass) is Cumulus Glass over a toon cobalt sky with a jet and a kid watching it. It's built from this repo, so every change here reaches it on its next build.
+
 ## Quick start
 
 On macOS or Linux, run this in a terminal:

@@ -6,7 +6,7 @@ The [Claude Code](https://marketplace.visualstudio.com/items?itemName=anthropic.
 
 ## What it changes
 
-- The input box becomes glass, with a blue focus ring in every permission mode.
+- The input box becomes clear glass, with a bright rim, a soft inner glow and a blue focus ring in every permission mode. Your sent messages get the same clear glass.
 - The send button is blue and uses Hugeicons' SendHorizontal icon. The Auto mode button uses MagicWand01.
 - The model and mode pills become glass chips.
 - Orange and pink accents become blue, and italics are turned off.
