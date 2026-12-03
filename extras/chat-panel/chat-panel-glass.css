@@ -7,26 +7,22 @@
 
   & * { font-style: normal !important; }
 
-  /* Input box as Apple-style liquid glass: almost clear, so the sky and the chat show through it; the
-     shape comes from light, not fill. A bright specular rim that's strongest at the top-left and catches
-     again at the bottom-right (::after, a 1px gradient ring), a lit top edge, a soft inner glow pooling
-     at the bottom like light passing through a lens, and a soft drop shadow lifting it off the page.
+  /* Input box as deep blue glass: a dark cobalt tint (the same family as the cards, not white), lit only
+     by a thin rim: a 1px gradient ring (::after) that's brightest along the top-left edge and fades
+     out, and a faint lit top edge. No white fill or glow, and no second frame around it.
      No backdrop-filter: Chromium clips it to a plain rounded corner, which drew a second shape inside
      the squircle, and the chat panel is its own page, so it could never blur the sky anyway. */
   & .inputContainer_cKsPxg {
     background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.03) 45%, rgba(190, 222, 255, 0.07) 100%) !important;
+      linear-gradient(180deg, rgba(10, 38, 98, 0.62) 0%, rgba(6, 26, 74, 0.72) 100%) !important;
     border: 1px solid transparent !important;
     border-radius: 26px !important;
     corner-shape: squircle;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
     box-shadow:
-      inset 0 1px 0.5px rgba(255, 255, 255, 0.50),
-      inset 0 -1px 0.5px rgba(255, 255, 255, 0.14),
-      inset 0 16px 28px -22px rgba(255, 255, 255, 0.30),
-      inset 0 -18px 30px -22px rgba(150, 205, 255, 0.40),
-      0 12px 32px -12px rgba(0, 10, 40, 0.55) !important;
+      inset 0 1px 0 rgba(210, 232, 255, 0.16),
+      0 10px 28px -14px rgba(0, 8, 32, 0.60) !important;
     transition: box-shadow 200ms ease;
   }
   & .inputContainer_cKsPxg::after {
@@ -36,31 +32,29 @@
     padding: 1px;
     border-radius: 26px;
     corner-shape: squircle;
-    background: linear-gradient(135deg,
-      rgba(255, 255, 255, 0.75) 0%,
-      rgba(255, 255, 255, 0.18) 22%,
-      rgba(255, 255, 255, 0.06) 50%,
-      rgba(200, 228, 255, 0.16) 78%,
-      rgba(200, 228, 255, 0.55) 100%);
+    background: linear-gradient(160deg,
+      rgba(210, 232, 255, 0.34) 0%,
+      rgba(210, 232, 255, 0.12) 35%,
+      rgba(210, 232, 255, 0.08) 70%,
+      rgba(210, 232, 255, 0.14) 100%);
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
     mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
     pointer-events: none;
   }
   & .inputContainerBackground_cKsPxg {
-    background: radial-gradient(120% 90% at 18% 0%, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0) 55%) !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
     border-radius: 26px !important;
     corner-shape: squircle;
   }
   & .inputContainer_cKsPxg:focus-within {
     --focus-ring-color: #5cb6f2;
     box-shadow:
-      inset 0 1px 0.5px rgba(255, 255, 255, 0.60),
-      inset 0 -1px 0.5px rgba(255, 255, 255, 0.18),
-      inset 0 16px 28px -22px rgba(255, 255, 255, 0.36),
-      inset 0 -18px 30px -22px color-mix(in srgb, var(--focus-ring-color) 60%, transparent),
-      0 0 0 3px color-mix(in srgb, var(--focus-ring-color) 14%, transparent),
-      0 12px 32px -12px rgba(0, 10, 40, 0.55) !important;
+      inset 0 1px 0 rgba(210, 232, 255, 0.20),
+      0 0 0 3px color-mix(in srgb, var(--focus-ring-color) 18%, transparent),
+      0 10px 28px -14px rgba(0, 8, 32, 0.60) !important;
   }
   & .inputContainer_cKsPxg[data-permission-mode=acceptEdits]:focus-within { --focus-ring-color: #9ad3ff; }
   & .inputContainer_cKsPxg[data-permission-mode=plan]:focus-within { --focus-ring-color: #7fd6ff; }
@@ -116,12 +110,12 @@
 
   /* Your own messages: a glass bubble; attachment chips inside follow its corner (bubble radius - padding) */
   & .userMessage_07S1Yg {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03) 60%, rgba(190, 222, 255, 0.05)) !important;
-    border: 1px solid rgba(255, 255, 255, 0.14) !important;
-    border-top-color: rgba(255, 255, 255, 0.30) !important;
+    background: linear-gradient(180deg, rgba(10, 38, 98, 0.55), rgba(6, 26, 74, 0.65)) !important;
+    border: 1px solid rgba(210, 232, 255, 0.10) !important;
+    border-top-color: rgba(210, 232, 255, 0.22) !important;
     border-radius: 18px !important;
     corner-shape: squircle;
-    box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.32), inset 0 -10px 20px -16px rgba(150, 205, 255, 0.30);
+    box-shadow: none;
     padding: 8px 12px !important;
   }
   & .userMessageAttachments_07S1Yg { padding-bottom: 8px; }
